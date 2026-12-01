@@ -30,13 +30,13 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Type-check
         run: npm run lint
 
       - name: Run unit tests
-        run: npx tsx --test src/utils/portfolio.test.ts
+        run: npm test
 
       - name: Build static site
         run: npm run build
