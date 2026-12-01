@@ -135,12 +135,19 @@ export function paginateTestimonials(
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+export const INQUIRY_BUDGET_OPTIONS = [
+  'Under 10K NPR',
+  '10K – 50K NPR',
+  '50K – 500K NPR',
+  'Above 500K NPR',
+] as const;
+
 export function validateInquiryForm(input: InquiryFormInput): InquiryValidationResult {
   const name = input.name.trim();
   const email = input.email.trim();
   const message = input.message.trim();
   const scope = input.scope.trim() || 'Web Development';
-  const budget = input.budget.trim() || '10K – 50K NPR';
+  const budget = input.budget.trim() || INQUIRY_BUDGET_OPTIONS[1];
 
   const errors: InquiryValidationErrors = {};
 

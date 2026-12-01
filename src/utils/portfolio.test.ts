@@ -8,6 +8,7 @@ import {
   getAdjacentProjectId,
   getNextSlideIndex,
   getProjectGalleryItems,
+  INQUIRY_BUDGET_OPTIONS,
   isStaticGitHubPagesHost,
   paginateTestimonials,
   resolveAssetUrl,
@@ -212,6 +213,13 @@ test('validateInquiryForm rejects missing or malformed fields and normalizes val
   });
   assert.equal(defaultBudget.valid, true);
   assert.equal(defaultBudget.normalized?.budget, '10K – 50K NPR');
+
+  assert.deepEqual(INQUIRY_BUDGET_OPTIONS, [
+    'Under 10K NPR',
+    '10K – 50K NPR',
+    '50K – 500K NPR',
+    'Above 500K NPR',
+  ]);
 });
 
 test('validateContactMessageForm enforces name, email, subject, and message fields', () => {

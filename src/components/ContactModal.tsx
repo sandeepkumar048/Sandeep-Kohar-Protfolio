@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 import { PERSONAL_PROFILE } from '../data/portfolioData';
 import {
+  INQUIRY_BUDGET_OPTIONS,
   validateInquiryForm,
   type InquiryFormInput,
   type InquiryValidationErrors,
@@ -27,11 +28,7 @@ const SCOPES = [
   'Brand & UI/UX',
 ];
 
-const BUDGETS = [
-  'Under 10K NPR',
-  '10K – 50K NPR',
-  '50K – 500K NPR',
-];
+const BUDGETS = INQUIRY_BUDGET_OPTIONS;
 
 export function ContactModal({
   open,
@@ -43,7 +40,7 @@ export function ContactModal({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [scope, setScope] = useState(defaultScope || SCOPES[0]);
-  const [budget, setBudget] = useState(BUDGETS[1]);
+  const [budget, setBudget] = useState<string>(BUDGETS[1]);
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<InquiryValidationErrors>({});
   const [lastSubmitted, setLastSubmitted] = useState<SubmittedInquiry | null>(null);
