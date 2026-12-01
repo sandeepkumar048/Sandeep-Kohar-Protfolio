@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Send } from 'lucide-react';
 import { HERO_PORTRAIT_SRC } from '../data/portfolioData';
 import { removeUniformBackground } from '../utils/chromaKey';
+import { resolveAssetUrl } from '../utils/portfolio';
 
 interface ProjectCtaBannerSectionProps {
   onContactClick: () => void;
@@ -47,7 +48,7 @@ export function ProjectCtaBannerSection({
         // Fallback gracefully to the original portrait
       }
     };
-    img.src = HERO_PORTRAIT_SRC;
+    img.src = resolveAssetUrl(HERO_PORTRAIT_SRC);
     return () => {
       cancelled = true;
     };
@@ -110,7 +111,7 @@ export function ProjectCtaBannerSection({
                 </div>
               ) : (
                 <img
-                  src={cutoutSrc ?? HERO_PORTRAIT_SRC}
+                  src={cutoutSrc ?? resolveAssetUrl(HERO_PORTRAIT_SRC)}
                   alt="Sandeep Kohar smiling portrait for new project collaborations"
                   referrerPolicy="no-referrer"
                   onError={() => setPortraitFailed(true)}

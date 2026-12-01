@@ -9,6 +9,7 @@ import {
   filterProjectsByShowcase,
   getNextSlideIndex,
   getProjectGalleryItems,
+  resolveAssetUrl,
 } from '../utils/portfolio';
 
 interface GraphicsDesignShowcaseSectionProps {
@@ -209,7 +210,7 @@ export function GraphicsDesignShowcaseSection({
                             </div>
                           ) : (
                             <img
-                              src={activeArtwork.src}
+                              src={resolveAssetUrl(activeArtwork.src)}
                               alt={activeArtwork.alt}
                               referrerPolicy="no-referrer"
                               onError={() =>
@@ -278,7 +279,7 @@ export function GraphicsDesignShowcaseSection({
                                     }`}
                                   >
                                     <img
-                                      src={item.src}
+                                      src={resolveAssetUrl(item.src)}
                                       alt={item.label}
                                       referrerPolicy="no-referrer"
                                       className="h-full w-full rounded-[7px] object-contain"

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, Download, GraduationCap } from 'lucide-react';
 import { HERO_PORTRAIT_SRC } from '../data/portfolioData';
 import { removeUniformBackground } from '../utils/chromaKey';
+import { resolveAssetUrl } from '../utils/portfolio';
 
 interface HeroSectionProps {
   onDownloadResume: () => void;
@@ -112,7 +113,7 @@ export function HeroSection({
         // Fallback gracefully to the raw image if canvas extraction fails
       }
     };
-    img.src = HERO_PORTRAIT_SRC;
+    img.src = resolveAssetUrl(HERO_PORTRAIT_SRC);
     return () => {
       cancelled = true;
     };
@@ -191,7 +192,7 @@ export function HeroSection({
                   </div>
                 ) : (
                   <img
-                    src={cutoutSrc ?? HERO_PORTRAIT_SRC}
+                    src={cutoutSrc ?? resolveAssetUrl(HERO_PORTRAIT_SRC)}
                     alt="Portrait of Sandeep Kohar, Web Developer and Graphics Designer"
                     referrerPolicy="no-referrer"
                     onError={() => setPortraitFailed(true)}

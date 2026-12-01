@@ -15,6 +15,7 @@ import {
   EDUCATION_HISTORY,
   PERSONAL_PROFILE,
 } from '../data/portfolioData';
+import { resolveAssetUrl } from '../utils/portfolio';
 
 export function AboutSection() {
   const [portraitFailed, setPortraitFailed] = useState(false);
@@ -46,7 +47,7 @@ export function AboutSection() {
                   </div>
                 ) : (
                   <img
-                    src={ABOUT_PORTRAIT_SRC}
+                    src={resolveAssetUrl(ABOUT_PORTRAIT_SRC)}
                     alt="Studio portrait of Sandeep Kohar, Web Developer and Graphics Designer"
                     referrerPolicy="no-referrer"
                     onError={() => setPortraitFailed(true)}

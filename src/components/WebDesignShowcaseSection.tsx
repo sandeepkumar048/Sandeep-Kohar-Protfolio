@@ -5,7 +5,11 @@ import {
   type PortfolioProject,
   type ProjectCategory,
 } from '../data/portfolioData';
-import { filterProjectsByShowcase, getNextSlideIndex } from '../utils/portfolio';
+import {
+  filterProjectsByShowcase,
+  getNextSlideIndex,
+  resolveAssetUrl,
+} from '../utils/portfolio';
 
 interface WebDesignShowcaseSectionProps {
   projects: PortfolioProject[];
@@ -177,7 +181,7 @@ export function WebDesignShowcaseSection({
                           </div>
                         ) : (
                           <img
-                            src={project.image}
+                            src={resolveAssetUrl(project.image)}
                             alt={project.imageAlt}
                             referrerPolicy="no-referrer"
                             onError={() =>

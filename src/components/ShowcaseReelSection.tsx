@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDownRight, Layers } from 'lucide-react';
 import type { PortfolioProject } from '../data/portfolioData';
+import { resolveAssetUrl } from '../utils/portfolio';
 
 interface ShowcaseReelSectionProps {
   projects: PortfolioProject[];
@@ -41,7 +42,7 @@ export function ShowcaseReelSection({
                     </div>
                   ) : (
                     <img
-                      src={project.image}
+                      src={resolveAssetUrl(project.image)}
                       alt={project.imageAlt}
                       referrerPolicy="no-referrer"
                       onError={() =>

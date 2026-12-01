@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { PortfolioProject } from '../data/portfolioData';
-import { getNextSlideIndex, getProjectGalleryItems } from '../utils/portfolio';
+import {
+  getNextSlideIndex,
+  getProjectGalleryItems,
+  resolveAssetUrl,
+} from '../utils/portfolio';
 
 interface CaseStudyModalProps {
   project: PortfolioProject | null;
@@ -95,7 +99,7 @@ export function CaseStudyModal({
           {/* High-Resolution Preview Frame */}
           <div className="aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-neutral-200 bg-[#F5F7FA]">
             <img
-              src={activeArtwork.src}
+              src={resolveAssetUrl(activeArtwork.src)}
               alt={activeArtwork.alt}
               referrerPolicy="no-referrer"
               className={`h-full w-full ${project.imageCropClass ?? 'object-cover'}`}
@@ -170,7 +174,7 @@ export function CaseStudyModal({
                       }`}
                     >
                       <img
-                        src={item.src}
+                        src={resolveAssetUrl(item.src)}
                         alt={item.label}
                         referrerPolicy="no-referrer"
                         className="h-full w-full rounded-[8px] object-contain"

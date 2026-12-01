@@ -229,3 +229,36 @@ export function validateContactMessageForm(
     normalized: { name, email, subject, message },
   };
 }
+
+/**
+ * Resolves root-relative public/src asset paths against Vite's BASE_URL so images
+ * load reliably on both root hosts (http://localhost:3000/) and GitHub Pages
+ * repository subpaths (https://<user>.github.io/<repo>/).
+ */
+export function resolveAssetUrl(
+  assetPath: string,
+  baseUrl?: string
+): string {
+  if (!assetPath) {
+    return assetPath;
+  }
+  if (
+    /^(?:https?:)?\/\//i.test(assetPath) ||
+    assetPath.startsWith('data:') ||
+    assetPath.startsWith('blob:')
+  ) {
+    return assetPath;
+  }
+  const envBase =
+    baseUrl ??
+    ((import.meta as unknown as { env?: { BASE_URL?: string } })?.env?.BASE_URL ||
+      '/');
+  const normalizedBase = envBase.endsWith('/') ? envBase : `${envBase}/`;
+  const normalizedPath = assetPath.replace(/^\/+/, '');
+  return `${normalizedBase}${normalizedPath}`;
+}
+
+export function isStaticGitHubPagesHost(hostname: string): boolean {
+  const host = hostname.trim().toLowerCase();
+  return host === 'github.io' || host.endsWith('.github.io');
+}

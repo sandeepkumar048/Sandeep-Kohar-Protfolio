@@ -8,7 +8,9 @@ import {
   getAdjacentProjectId,
   getNextSlideIndex,
   getProjectGalleryItems,
+  isStaticGitHubPagesHost,
   paginateTestimonials,
+  resolveAssetUrl,
   shouldShowBackToTop,
   validateContactMessageForm,
   validateInquiryForm,
@@ -433,4 +435,33 @@ test('parseExternalFeedPayload parses RSS XML and JSON feeds safely and strips H
   assert.equal(truncated.truncated, true);
   assert.ok(truncated.excerpt.endsWith('…'));
 });
+
+test('resolveAssetUrl and isStaticGitHubPagesHost handle GitHub Pages subpaths cleanly', () => {
+  assert.equal(
+    resolveAssetUrl('/assets/aistudio/elab_web_65653572.jpg', './'),
+    './assets/aistudio/elab_web_65653572.jpg'
+  );
+  assert.equal(
+    resolveAssetUrl('/src/assets/images/work_webdev_webapp_1795362854512.jpg', './'),
+    './src/assets/images/work_webdev_webapp_1795362854512.jpg'
+  );
+  assert.equal(
+    resolveAssetUrl('/assets/aistudio/Sandeep_PP_77ba5632.jpg', '/portfolio/'),
+    '/portfolio/assets/aistudio/Sandeep_PP_77ba5632.jpg'
+  );
+  assert.equal(
+    resolveAssetUrl('/assets/aistudio/Sandeep_PP_77ba5632.jpg', '/'),
+    '/assets/aistudio/Sandeep_PP_77ba5632.jpg'
+  );
+  assert.equal(
+    resolveAssetUrl('https://example.com/photo.png', './'),
+    'https://example.com/photo.png'
+  );
+  assert.equal(resolveAssetUrl('data:image/png;base64,abc', './'), 'data:image/png;base64,abc');
+
+  assert.equal(isStaticGitHubPagesHost('sandeepkohar.github.io'), true);
+  assert.equal(isStaticGitHubPagesHost('localhost'), false);
+  assert.equal(isStaticGitHubPagesHost('ais-dev-example.run.app'), false);
+});
+
 

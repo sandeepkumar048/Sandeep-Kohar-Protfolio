@@ -12,6 +12,7 @@ import {
   type LinkedInFeedResponse,
   type LinkedInPost,
 } from '../utils/linkedinFeed';
+import { isStaticGitHubPagesHost } from '../utils/portfolio';
 
 function LinkedInPostCard({
   post,
@@ -157,6 +158,33 @@ export function LinkedInPostsSection() {
     }
     setActionNotice(null);
 
+    const fallbackRedirect =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/auth/linkedin/callback`
+        : '/auth/linkedin/callback';
+
+    const buildStaticFallback = (): LinkedInFeedResponse => ({
+      status: 'not_configured',
+      source: 'none',
+      oauthConfigured: false,
+      connected: false,
+      profileUrl: PERSONAL_PROFILE.linkedinUrl,
+      profileHandle: PERSONAL_PROFILE.linkedinLabel,
+      redirectUri: fallbackRedirect,
+      fetchedAt: new Date().toISOString(),
+      posts: [],
+    });
+
+    if (
+      typeof window !== 'undefined' &&
+      isStaticGitHubPagesHost(window.location.hostname)
+    ) {
+      setFeed(buildStaticFallback());
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
+
     try {
       const endpoint = forceRefresh
         ? '/api/linkedin/posts?refresh=1'
@@ -165,16 +193,20 @@ export function LinkedInPostsSection() {
         credentials: 'include',
         headers: { Accept: 'application/json' },
       });
+      const contentType = response.headers.get('content-type') ?? '';
+      if (
+        response.status === 404 ||
+        !contentType.toLowerCase().includes('application/json')
+      ) {
+        setFeed(buildStaticFallback());
+        return;
+      }
       if (!response.ok) {
         throw new Error(`Feed request failed (HTTP ${response.status}).`);
       }
       const data = (await response.json()) as LinkedInFeedResponse;
       setFeed(data);
     } catch (error) {
-      const fallbackRedirect =
-        typeof window !== 'undefined'
-          ? `${window.location.origin}/auth/linkedin/callback`
-          : '/auth/linkedin/callback';
       setFeed({
         status: 'error',
         source: 'none',
