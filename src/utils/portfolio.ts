@@ -140,7 +140,7 @@ export function validateInquiryForm(input: InquiryFormInput): InquiryValidationR
   const email = input.email.trim();
   const message = input.message.trim();
   const scope = input.scope.trim() || 'Web Development';
-  const budget = input.budget.trim() || '$10k – $25k';
+  const budget = input.budget.trim() || '10K – 50K NPR';
 
   const errors: InquiryValidationErrors = {};
 

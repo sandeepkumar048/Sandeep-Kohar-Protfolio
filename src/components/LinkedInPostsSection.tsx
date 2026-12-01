@@ -407,140 +407,86 @@ export function LinkedInPostsSection() {
         )}
 
         {/* Content Area */}
-        <div className="mt-12">
-          {loading ? (
-            /* 3-Column Editorial Skeleton Cards */
-            <div
-              aria-busy="true"
-              aria-label="Loading latest LinkedIn posts"
-              className="grid grid-cols-1 gap-6 md:grid-cols-3"
-            >
-              {[0, 1, 2].map((slot) => (
-                <div
-                  key={slot}
-                  className="flex h-[320px] flex-col justify-between rounded-[22px] border border-neutral-200/80 bg-[#FAFAFA] p-6"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="h-4 w-32 rounded bg-neutral-200/80" />
-                      <div className="h-8 w-8 rounded-full bg-neutral-200/80" />
+        {(loading || hasPosts || (feed?.status === 'connected' && posts.length === 0)) && (
+          <div className="mt-12">
+            {loading ? (
+              /* 3-Column Editorial Skeleton Cards */
+              <div
+                aria-busy="true"
+                aria-label="Loading latest LinkedIn posts"
+                className="grid grid-cols-1 gap-6 md:grid-cols-3"
+              >
+                {[0, 1, 2].map((slot) => (
+                  <div
+                    key={slot}
+                    className="flex h-[320px] flex-col justify-between rounded-[22px] border border-neutral-200/80 bg-[#FAFAFA] p-6"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div className="h-4 w-32 rounded bg-neutral-200/80" />
+                        <div className="h-8 w-8 rounded-full bg-neutral-200/80" />
+                      </div>
+                      <div className="mt-5 h-4 w-36 rounded bg-neutral-200/80" />
+                      <div className="mt-2 h-3 w-48 rounded bg-neutral-200/60" />
+                      <div className="mt-6 space-y-2.5">
+                        <div className="h-3.5 w-full rounded bg-neutral-200/70" />
+                        <div className="h-3.5 w-11/12 rounded bg-neutral-200/70" />
+                        <div className="h-3.5 w-4/5 rounded bg-neutral-200/70" />
+                      </div>
                     </div>
-                    <div className="mt-5 h-4 w-36 rounded bg-neutral-200/80" />
-                    <div className="mt-2 h-3 w-48 rounded bg-neutral-200/60" />
-                    <div className="mt-6 space-y-2.5">
-                      <div className="h-3.5 w-full rounded bg-neutral-200/70" />
-                      <div className="h-3.5 w-11/12 rounded bg-neutral-200/70" />
-                      <div className="h-3.5 w-4/5 rounded bg-neutral-200/70" />
+                    <div className="flex items-center justify-between border-t border-neutral-200/70 pt-4">
+                      <div className="h-3 w-24 rounded bg-neutral-200/70" />
+                      <div className="h-3 w-28 rounded bg-neutral-200/80" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between border-t border-neutral-200/70 pt-4">
-                    <div className="h-3 w-24 rounded bg-neutral-200/70" />
-                    <div className="h-3 w-28 rounded bg-neutral-200/80" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : hasPosts ? (
-            /* Live 3-Column LinkedIn Post Cards */
-            <div
-              data-testid="linkedin-posts-grid"
-              className="grid grid-cols-1 gap-6 md:grid-cols-3"
-            >
-              {posts.map((post, index) => (
-                <LinkedInPostCard key={post.id} post={post} index={index} />
-              ))}
-            </div>
-          ) : feed?.status === 'connected' && posts.length === 0 ? (
-            /* Connected but 0 public posts returned */
-            <div className="mx-auto max-w-[680px] rounded-[24px] border border-neutral-200/90 bg-[#FAFAFA] p-8 text-center">
-              <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#111111] text-[#D9FA7A]">
-                <Linkedin className="h-5 w-5" aria-hidden="true" />
+                ))}
               </div>
-              <h3 className="mt-4 font-sans text-[20px] font-semibold tracking-[-0.02em] text-[#111111]">
-                Connected — No Recent Posts Returned Yet
-              </h3>
-              <p className="mt-2 text-[14px] leading-[1.6] text-[#525252]">
-                Your LinkedIn connection is active, and no public posts were returned for this
-                account yet. Publish a new post on LinkedIn and select Refresh Feed.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => void loadFeed(true)}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#111111] px-5 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-[#262626] cursor-pointer"
-                >
-                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Check Again</span>
-                </button>
-                <a
-                  href={profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-5 py-2 text-[13.5px] font-medium text-[#111111] transition-colors hover:border-[#111111]"
-                >
-                  <span>Open LinkedIn Profile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+            ) : hasPosts ? (
+              /* Live 3-Column LinkedIn Post Cards */
+              <div
+                data-testid="linkedin-posts-grid"
+                className="grid grid-cols-1 gap-6 md:grid-cols-3"
+              >
+                {posts.map((post, index) => (
+                  <LinkedInPostCard key={post.id} post={post} index={index} />
+                ))}
               </div>
-            </div>
-          ) : (
-            /* Clean Centered LinkedIn Profile Card (auth_required, not_configured, or error) */
-            <div className="mx-auto max-w-[640px] rounded-[24px] border border-neutral-200/90 bg-[#FAFAFA] p-7 sm:p-8">
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#111111] text-[#D9FA7A]">
+            ) : (
+              /* Connected but 0 public posts returned */
+              <div className="mx-auto max-w-[680px] rounded-[24px] border border-neutral-200/90 bg-[#FAFAFA] p-8 text-center">
+                <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#111111] text-[#D9FA7A]">
                   <Linkedin className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="text-[12px] font-medium text-[#666666]">
-                  LinkedIn Profile · Top 3 Posts
-                </span>
-              </div>
-
-              <h3 className="mt-5 font-sans text-[22px] font-semibold tracking-[-0.02em] text-[#111111]">
-                {PERSONAL_PROFILE.name}
-              </h3>
-              <p className="mt-1 text-[13.5px] text-[#525252]">
-                {PERSONAL_PROFILE.title} · {PERSONAL_PROFILE.currentLocation}
-              </p>
-              <p className="mt-4 text-[14px] leading-[1.65] text-[#404040]">
-                {feed?.status === 'error'
-                  ? feed.message
-                  : feed?.status === 'auth_required'
-                    ? 'Authorize your LinkedIn account to load your latest 3 posts directly into this section.'
-                    : 'Follow Sandeep Kohar on LinkedIn for recent web development launches, graphic design campaigns, and engineering community updates.'}
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200/80 pt-5">
-                {feed?.oauthConfigured ? (
+                </div>
+                <h3 className="mt-4 font-sans text-[20px] font-semibold tracking-[-0.02em] text-[#111111]">
+                  Connected — No Recent Posts Returned Yet
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[#525252]">
+                  Your LinkedIn connection is active, and no public posts were returned for this
+                  account yet. Publish a new post on LinkedIn and select Refresh Feed.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
-                    onClick={handleConnectLinkedIn}
-                    disabled={connecting}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-2 text-[13.5px] font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#262626] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] cursor-pointer"
+                    onClick={() => void loadFeed(true)}
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#111111] px-5 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-[#262626] cursor-pointer"
                   >
-                    <Linkedin className="h-4 w-4 text-[#D9FA7A]" aria-hidden="true" />
-                    <span>
-                      {connecting ? 'Connecting…' : 'Connect LinkedIn Account'}
-                    </span>
+                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Check Again</span>
                   </button>
-                ) : (
                   <a
                     href={profileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-2 text-[13.5px] font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-5 py-2 text-[13.5px] font-medium text-[#111111] transition-colors hover:border-[#111111]"
                   >
-                    <span>Visit LinkedIn Profile</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#D9FA7A]" aria-hidden="true" />
+                    <span>Open LinkedIn Profile</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
-                )}
-
-                <span className="text-[12.5px] font-medium text-[#666666]">
-                  {PERSONAL_PROFILE.linkedinLabel}
-                </span>
+                </div>
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

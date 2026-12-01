@@ -28,10 +28,9 @@ const SCOPES = [
 ];
 
 const BUDGETS = [
-  'Under $500',
-  '$500 – $1,500',
-  '$1,500 – $3,000',
-  'Custom / Ongoing',
+  'Under 10K NPR',
+  '10K – 50K NPR',
+  '50K – 500K NPR',
 ];
 
 export function ContactModal({

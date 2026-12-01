@@ -280,13 +280,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     showcase: 'graphics',
     category: 'Brand Identity',
     disciplines: ['Graphic Design', 'Healthcare Campaigns'],
-    formatSpec: '5-Piece Bilingual Campaign · Social · Mobile App & Home Care',
+    formatSpec: '6-Piece Bilingual Campaign · Social · Mobile App & Festive',
     summary:
-      'Bilingual Nepali and English digital marketing and brand campaign suite for eLab Nepal Pvt. Ltd., highlighting free home sample collection, family lab care across all age groups, and the eLab mobile app experience.',
+      'Bilingual Nepali and English digital marketing and brand campaign suite for eLab Nepal Pvt. Ltd., highlighting free home sample collection, family lab care across all age groups, mobile app access, and festive community greetings.',
     role: 'Graphic Designer',
     timeline: 'Apr 2026 – Present',
     challenge:
-      'eLab Nepal needed trustworthy, warm, and immediately scannable healthcare visuals across web banners, social feeds, and mobile app promotions that resonated with families across Kathmandu.',
+      'eLab Nepal needed trustworthy, warm, and immediately scannable healthcare visuals across web banners, social feeds, festive greetings, and mobile app promotions that resonated with families across Kathmandu.',
     solution:
       'Built a cohesive clinical blue, amber-gold, and crisp white visual system pairing friendly family and phlebotomist photography with structured service iconography, Nepali-English headlines, and clear booking calls to action.',
     deliverables: [
@@ -295,9 +295,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'In-Home Phlebotomist Service Ad',
       'Full Lab Care 4-Segment Collage Poster',
       'eLab Mobile App Feature Promo Graphic',
+      'Bhai Tika Festive Brand Greeting',
     ],
     metrics: [
-      { label: 'Campaign Plates', value: '5 Designs' },
+      { label: 'Campaign Plates', value: '6 Designs' },
       { label: 'Languages', value: 'EN + NP' },
       { label: 'Care Tracks', value: '4 Segments' },
     ],
@@ -331,6 +332,127 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         alt: 'eLab Nepal mobile app promotional design featuring smartphone UI for View Reports, Book Appointment, My Records, and Secure Private health tracking',
         label: 'Mobile App Promo',
       },
+      {
+        src: '/assets/aistudio/elab_Bhaitika_9701ce54.png',
+        alt: 'eLab Nepal Happy Bhai Tika festive greeting poster with traditional brother-sister tika illustration, oil lamps, and Nepali calligraphy',
+        label: 'Bhai Tika Greeting',
+      },
+    ],
+  },
+  {
+    id: 'elab-print-diagnostic-suite',
+    title: 'eLab Print & Health Packages',
+    client: 'eLab Nepal Pvt. Ltd.',
+    year: '2026',
+    showcase: 'graphics',
+    category: 'Print & Visual',
+    disciplines: ['Print Collateral', 'Health Package Posters'],
+    formatSpec: '6-Piece Print Suite · Bi-Fold Brochure · Newspaper Ad · Posters',
+    summary:
+      'Print-ready collateral and diagnostic package showcase for eLab Nepal covering a bi-fold service brochure, 6-step bilingual newspaper print ad, doorstep lab poster, 40-parameter whole body screening charts, and PCOS/PCOD package visuals.',
+    role: 'Graphic Designer',
+    timeline: 'Apr 2026 – Present',
+    challenge:
+      'Communicating dense clinical test panels—including 40-parameter whole body profiles and hormonal PCOS/PCOD panels—in clear, approachable layouts across print brochures, newspapers, and social flyers.',
+    solution:
+      'Designed structured multi-column clinical typography, numbered diagnostic checklists, hexagonal step diagrams, and high-contrast navy-and-amber framing that keep every test parameter and booking number effortless to read.',
+    deliverables: [
+      'Bi-Fold Print Brochure ("Your Health Is Our Priority")',
+      'Bilingual Newspaper Print Advertisement (6-Step Flow)',
+      'Doorstep Lab Campaign Poster ("Your Health. Your Home.")',
+      'Whole Body Screening Package Promo & 40-Parameter Chart',
+      'PCOS/PCOD Special Health Package Flyer',
+    ],
+    metrics: [
+      { label: 'Print & Posters', value: '6 Pieces' },
+      { label: 'Test Parameters', value: '40+ Listed' },
+      { label: 'Media Formats', value: 'Print + Web' },
+    ],
+    image: '/assets/aistudio/brochure_94dba48a.png',
+    imageAlt:
+      'eLab Nepal bi-fold print brochure titled Your Health Is Our Priority showing Home Sample Collection, Accurate Results, Digital Report on Time, and Customer Care Support',
+    imageCropClass: 'object-contain object-center bg-[#F5F7FA]',
+    gallery: [
+      {
+        src: '/assets/aistudio/brochure_94dba48a.png',
+        alt: 'eLab Nepal bi-fold print brochure mockup reading Your Health Is Our Priority with clinical icons and Kathmandu booking information',
+        label: 'Bi-Fold Print Brochure',
+      },
+      {
+        src: '/assets/aistudio/1new_elab_newspaper_9e9047c1.png',
+        alt: 'eLab Nepal bilingual newspaper advertisement featuring 6 hexagonal diagnostic steps from online booking to digital reports',
+        label: 'Newspaper Print Ad',
+      },
+      {
+        src: '/assets/aistudio/elab_poster_9e655c99.png',
+        alt: 'eLab Nepal doorstep sample collection poster reading Your Health. Your Home. Your Time. with phlebotomist photography and booking numbers',
+        label: 'Doorstep Lab Poster',
+      },
+      {
+        src: '/assets/aistudio/whole_body_206ea819.png',
+        alt: 'eLab Nepal Whole Body Screening Package promotional poster featuring 40 Parameters included at Rs. 3499 with eLab phlebotomist',
+        label: 'Whole Body Promo',
+      },
+      {
+        src: '/assets/aistudio/whole_body2_1e983596.png',
+        alt: 'eLab Nepal 40-parameter Whole Body Screening breakdown chart detailing CBC, Diabetes Profile, Lipid Profile, Bones Profile, Thyroid Panel, LFT, and RFT',
+        label: '40-Parameter Test Chart',
+      },
+      {
+        src: '/assets/aistudio/PCOS_78398f7e.png',
+        alt: 'eLab Nepal PCOS/PCOD Special Health Package poster listing 8 hormonal tests, home booking steps, and WhatsApp support',
+        label: 'PCOS/PCOD Package',
+      },
+    ],
+  },
+  {
+    id: 'kesun-language-campaigns',
+    title: 'KESUN Language Center Campaigns',
+    client: 'KESUN International Language Center',
+    year: '2026',
+    showcase: 'graphics',
+    category: 'Brand Identity',
+    disciplines: ['Graphic Design', 'Education Marketing'],
+    formatSpec: '3-Piece Social Campaign · Square 1:1 · Course Promos',
+    summary:
+      'Cohesive three-part social media enrollment campaign for KESUN International Language Center (Jyatha, Thamel), spotlighting Mandarin language training, native Chinese instructors, and online speaking classes across navy, sky-blue, and burgundy visual treatments.',
+    role: 'Graphic Designer',
+    timeline: 'Recent · 2026',
+    challenge:
+      'KESUN needed scroll-stopping enrollment creatives that clearly differentiated its in-person and online Chinese language programs while keeping its bilingual crest, Thamel location, and inquiry number unmistakable.',
+    solution:
+      'Crafted bold angled geometric color blocks, clean portrait cutouts, structured speaking-practice checklists, and high-contrast Apply Now / Join Now actions tailored for Facebook and Instagram feeds.',
+    deliverables: [
+      'Chinese Language Course Enrollment Creative (Navy)',
+      'Professional Online Chinese Course Ad (Sky Blue)',
+      'Academic Journey Course Highlight Poster (Burgundy)',
+      'Unified Bilingual Logo & Contact Footer System',
+    ],
+    metrics: [
+      { label: 'Campaign Creatives', value: '3 Designs' },
+      { label: 'Canvas Format', value: '1:1 Social' },
+      { label: 'Color Systems', value: '3 Editions' },
+    ],
+    image: '/assets/aistudio/Kesun3_d8add5a1.png',
+    imageAlt:
+      'KESUN International Language Center Chinese Language Course social ad with deep navy geometric panel, student portrait, Jyatha Thamel location, and red Apply Now button',
+    imageCropClass: 'object-contain object-center bg-[#F5F7FA]',
+    gallery: [
+      {
+        src: '/assets/aistudio/Kesun3_d8add5a1.png',
+        alt: 'KESUN International Language Center Chinese Language Course promotional poster in deep navy blue with portrait photography and Apply Now CTA',
+        label: 'Chinese Course (Navy)',
+      },
+      {
+        src: '/assets/aistudio/Kesun4_8e9cbff3.png',
+        alt: 'KESUN Professional Chinese Course online learning poster featuring laptop instructor mockup, Learning Speaking Conversation Practice checklist, and Join Now CTA',
+        label: 'Online Course Promo',
+      },
+      {
+        src: '/assets/aistudio/Kesun5_3279ff32.png',
+        alt: 'KESUN Chinese Language Course burgundy promotional graphic highlighting native Chinese speakers and experienced instructors',
+        label: 'Chinese Course (Burgundy)',
+      },
     ],
   },
   {
@@ -341,30 +463,80 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     showcase: 'graphics',
     category: 'Brand Identity',
     disciplines: ['Graphic Design', 'Brand & Social Media'],
-    formatSpec: '16:9 Promotional Graphic · Typography · Social Kit',
+    formatSpec: '3-Piece Brand Suite · Promotional · 3D Web Ad · Festive',
     summary:
-      'High-impact promotional brand graphic for Syneo Labs (“Where Creativity Meets Innovation”) pairing outlined and brush-script display typography, a blue-to-violet gradient accent panel, and clear service hierarchy for Web Development, SEO, AI Automation, and Social Media Marketing.',
+      'Multi-format brand campaign suite for Syneo Labs (“Where Creativity Meets Innovation”) spanning a 16:9 tech services showcase, a 3D website-upgrade social ad, and an ornate Laxmi Puja festival greeting unified by Syneo’s signature blue-to-violet identity.',
     role: 'Graphic Designer',
     timeline: 'Recent · 2026',
     challenge:
-      'Syneo Labs needed a bold, immediately scannable promotional visual showcasing four digital services alongside direct phone and email contact points without crowding the layout.',
+      'Syneo Labs needed versatile social and promotional graphics—from digital agency service pitches to seasonal Nepali festival greetings—that stayed unmistakably on-brand and drove direct website inquiries.',
     solution:
-      'Balanced clean white space with an energetic blue-to-violet vertical accent band, expressive “Tech Problem Solving” typographic contrast, crisp cutout compositing, and high-visibility contact actions.',
+      'Combined expressive display typography, 3D visual storytelling on a search bar motif, and festive marigold-and-arch illustration framed by consistent Syneo Labs logo lockups and pill contact bars.',
     deliverables: [
-      'Promotional Campaign Banner (16:9)',
-      'Display Typography & Service Hierarchy',
-      'Subject Cutout & Gradient Art Direction',
-      'Social Media & Digital Marketing Assets',
+      'Tech Problem Solving Promotional Banner (16:9)',
+      '3D Website Upgrade Social Media Creative',
+      'Laxmi Puja Festive Greeting Poster',
+      'Unified Brand Contact Pill & Visual System',
     ],
     metrics: [
+      { label: 'Campaign Plates', value: '3 Designs' },
       { label: 'Core Services', value: '4 Tracks' },
-      { label: 'Canvas Format', value: '16:9 HD' },
-      { label: 'Brand Focus', value: 'Tech & AI' },
+      { label: 'Brand Focus', value: 'Tech & Web' },
     ],
     image: '/assets/aistudio/every_syneo_48d331e7.png',
     imageAlt:
       'Syneo Labs promotional graphic design titled Tech Problem Solving featuring Web Development, SEO Optimization, AI Automation, Social Media Marketing, contact details, and a blue-to-violet gradient accent with laptop presenter',
     imageCropClass: 'object-contain object-center bg-white',
+    gallery: [
+      {
+        src: '/assets/aistudio/every_syneo_48d331e7.png',
+        alt: 'Syneo Labs promotional graphic design titled Tech Problem Solving showcasing Web Development, SEO Optimization, AI Automation, and Social Media Marketing',
+        label: 'Tech Services Banner',
+      },
+      {
+        src: '/assets/aistudio/syneo7_8a189253.png',
+        alt: 'Syneo Labs Your Business Deserves a Better Website ad featuring a 3D character seated on a search bar reading I want to upgrade my website',
+        label: 'Website Upgrade Ad',
+      },
+      {
+        src: '/assets/aistudio/_____________syneo_f4fe7069.png',
+        alt: 'Syneo Labs Laxmi Puja festival greeting poster with marigold garlands, glowing diyas, ornate blue arch, and Nepali wishes',
+        label: 'Laxmi Puja Greeting',
+      },
+    ],
+  },
+  {
+    id: 'biodiagnostics-print-campaign',
+    title: 'Biodiagnostics PCOD/S Poster',
+    client: 'Bio Diagnostics · Reference Lab',
+    year: '2026',
+    showcase: 'graphics',
+    category: 'Print & Visual',
+    disciplines: ['Graphic Design', 'Clinical Awareness'],
+    formatSpec: '4:5 Diagnostic Poster · Icon System · Bilingual Tagline',
+    summary:
+      'Clinical awareness and diagnostic test poster for ISO 15189:2022 certified Biodiagnostics Path Labs, visually organizing 7 common PCOD/S symptoms alongside a 7-biomarker hormone panel and bilingual Nepali health messaging.',
+    role: 'Graphic Designer',
+    timeline: 'Recent · 2026',
+    challenge:
+      'Educating patients on hormonal health symptoms and complex laboratory biomarkers (LH, FSH, DHEAS, TSH, Prolactin, Fasting Insulin) in a calm, trustworthy, and approachable single-page layout.',
+    solution:
+      'Paired calming teal-and-navy clinical gradients with custom circular symptom icons, an easy-to-scan hormone panel card, ISO accreditation badges, and clear Kathmandu & Lalitpur branch contacts.',
+    deliverables: [
+      'PCOD/S Clinical Awareness Poster (4:5)',
+      '7-Symptom Custom Icon Grid',
+      'Hormonal Biomarker Panel Card',
+      'ISO 15189 & Dual-Branch Footer Layout',
+    ],
+    metrics: [
+      { label: 'Panel Tests', value: '7 Markers' },
+      { label: 'Symptom Icons', value: '7 Visuals' },
+      { label: 'Lab Branches', value: '2 Locations' },
+    ],
+    image: '/assets/aistudio/PCOD_a639f545.png',
+    imageAlt:
+      'Biodiagnostics Path Labs PCOD/S Test clinical awareness poster showing ISO 15189 certification, 7 common signs icon grid, hormone test panel, and Kathmandu and Lalitpur branch details',
+    imageCropClass: 'object-contain object-center bg-[#F5F7FA]',
   },
   {
     id: 'devflow-fullstack',
@@ -398,38 +570,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     image: '/src/assets/images/work_webdev_webapp_1795362854512.jpg',
     imageAlt:
       'DevFlow full-stack developer platform dashboard showing deployment pipeline status, TypeScript code preview, and real-time web latency chart',
-  },
-  {
-    id: 'kultur-poster-series',
-    title: 'Kultur Art & Design Festival',
-    client: 'Kultur Berlin',
-    year: '2024',
-    showcase: 'graphics',
-    category: 'Print & Visual',
-    disciplines: ['Graphic Design', 'Posters & Print'],
-    formatSpec: 'A0/A1 Posters · 160-Page Monograph',
-    summary:
-      'Swiss-modernist visual identity, large-format exhibition poster series, wayfinding graphics, and a 160-page editorial monograph for Berlin’s annual arts festival.',
-    role: 'Graphics & Editorial Designer',
-    timeline: '8 Weeks',
-    challenge:
-      'Unifying 45 independent exhibitions, talks, and print collateral under one bold geometric graphic language legible from across city transit hubs.',
-    solution:
-      'Crafted a modular geometric grid combining bold neo-grotesque typography, high-contrast black patterns, and electric chartreuse accents across posters and print editions.',
-    deliverables: [
-      'Exhibition Poster Series (A0/A1)',
-      '160-Page Print Monograph',
-      'Social & Web Promo Graphics',
-      'Venue Signage & Wayfinding',
-    ],
-    metrics: [
-      { label: 'Festival Attendance', value: '28,000+' },
-      { label: 'Monograph First Run', value: 'Sold out' },
-      { label: 'Print Touchpoints', value: '60+ assets' },
-    ],
-    image: '/src/assets/images/work_graphic_editorial_1795362854619.jpg',
-    imageAlt:
-      'Kultur Berlin art and design festival framed geometric black, white, and lime posters above an open Swiss typography print monograph',
   },
   {
     id: 'casa-luna-architecture',
@@ -496,70 +636,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     image: '/src/assets/images/web_solara_fintech_1795365016327.jpg',
     imageAlt:
       'Ascent Wealth responsive fintech web application displayed on desktop browser and mobile screen featuring net worth metrics and lime portfolio growth curve',
-  },
-  {
-    id: 'lumina-botanics-packaging',
-    title: 'Lumina Botanics Packaging',
-    client: 'Lumina Botanics Lab',
-    year: '2025',
-    showcase: 'graphics',
-    category: 'Brand Identity',
-    disciplines: ['Graphic Design', 'Packaging & Print'],
-    formatSpec: 'Frosted Glass · Recycled Stock · Die-Cut Seals',
-    summary:
-      'Tactile skincare identity and sustainable packaging suite pairing unbleached speckled cartons, frosted amber-tint dropper vials, and acid-lime botanical monogram seals.',
-    role: 'Brand & Packaging Designer',
-    timeline: '5 Weeks',
-    challenge:
-      'Lumina wanted apothecary calm with unmistakable retail standout — avoiding generic minimalist beige boxes that disappear on boutique shelves.',
-    solution:
-      'Created a crisp serif typographic hierarchy paired with die-cut chartreuse LB botanical seals that wrap cleanly across both bottle labels and carton corners.',
-    deliverables: [
-      'Monogram & Wordmark Identity',
-      'Carton & Bottle Label Mechanicals',
-      'Print Finish & Paper Spec',
-      'Art Direction & Packshots',
-    ],
-    metrics: [
-      { label: 'Boutique Placement', value: '24 stores' },
-      { label: 'Launch Sell-Through', value: '92% in 30d' },
-      { label: 'Recycled Paper Stock', value: '100% FSC' },
-    ],
-    image: '/src/assets/images/graphic_verve_packaging_1795365016028.jpg',
-    imageAlt:
-      'Lumina Botanics skincare packaging suite showing frosted glass facial oil dropper bottles and textured speckled cartons with lime monogram seals on travertine',
-  },
-  {
-    id: 'resonance-vinyl-print',
-    title: 'Resonance Vinyl & Print Kit',
-    client: 'Systematic Audio Berlin',
-    year: '2024',
-    showcase: 'graphics',
-    category: 'Print & Visual',
-    disciplines: ['Graphic Design', 'Vinyl & Editorial'],
-    formatSpec: '180g Gatefold LP · 32p Booklet · Screenprint',
-    summary:
-      'Limited-edition 12-inch vinyl sleeve, 32-page Swiss typographic liner booklet, and two-color screen-printed tour poster crafted for Berlin’s Systematic Resonance live series.',
-    role: 'Visual & Print Designer',
-    timeline: '4 Weeks',
-    challenge:
-      'Translating modular electronic soundscapes into a cohesive physical edition collectors would frame, read, and play across record shops and live venues.',
-    solution:
-      'Built an architectural geometric grid system using stark black ink and fluorescent chartreuse spot color on heavy uncoated cotton paper and matte board.',
-    deliverables: [
-      '12-Inch Gatefold Vinyl Jacket',
-      '32-Page Typeset Liner Booklet',
-      'Two-Color Screenprint Poster',
-      'Spot-Color Press Separations',
-    ],
-    metrics: [
-      { label: 'Limited Pressing', value: '1,500 copies' },
-      { label: 'Pre-Order Sellout', value: '48 hours' },
-      { label: 'Design Annuals', value: '2 features' },
-    ],
-    image: '/src/assets/images/graphic_forma_vinyl_1795365016578.jpg',
-    imageAlt:
-      'Systematic Resonance avant-garde vinyl record sleeve, 32-page Swiss typography booklet, and black and chartreuse screen-printed poster flatlay on pale concrete',
   },
 ];
 

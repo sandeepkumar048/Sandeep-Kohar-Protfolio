@@ -156,7 +156,15 @@ export function CaseStudyModal({
               <div
                 role="group"
                 aria-label="Select campaign design in modal"
-                className="mt-3 grid grid-cols-5 gap-2.5"
+                className={`mt-3 grid gap-2.5 ${
+                  galleryItems.length <= 3
+                    ? 'grid-cols-3'
+                    : galleryItems.length === 4
+                      ? 'grid-cols-4'
+                      : galleryItems.length === 5
+                        ? 'grid-cols-5'
+                        : 'grid-cols-3 sm:grid-cols-6'
+                }`}
               >
                 {galleryItems.map((item, idx) => {
                   const isActive = idx === safeGalleryIndex;

@@ -45,8 +45,10 @@ test('filterProjectsByCategory returns all projects for All and filters Web Dev 
   assert.equal(brandIdentity.length, 3);
   assert.equal(brandIdentity[0].id, 'elab-nepal-campaign');
   assert.equal(brandIdentity[0].image, '/assets/aistudio/elab_web_65653572.jpg');
-  assert.equal(brandIdentity[1].id, 'syneo-labs-campaign');
-  assert.equal(brandIdentity[1].image, '/assets/aistudio/every_syneo_48d331e7.png');
+  assert.equal(brandIdentity[1].id, 'kesun-language-campaigns');
+  assert.equal(brandIdentity[1].image, '/assets/aistudio/Kesun3_d8add5a1.png');
+  assert.equal(brandIdentity[2].id, 'syneo-labs-campaign');
+  assert.equal(brandIdentity[2].image, '/assets/aistudio/every_syneo_48d331e7.png');
 });
 
 test('filterProjectsByShowcase separates Web Design and Graphics Design tracks cleanly', () => {
@@ -67,11 +69,11 @@ test('filterProjectsByShowcase separates Web Design and Graphics Design tracks c
   assert.ok(printGraphics.every((p) => p.category === 'Print & Visual'));
 });
 
-test('getProjectGalleryItems exposes all 5 eLab Nepal designs and falls back cleanly for single-image projects', () => {
+test('getProjectGalleryItems exposes all newly added eLab, KESUN, Syneo Labs, and Biodiagnostics designs', () => {
   const elab = PORTFOLIO_PROJECTS.find((p) => p.id === 'elab-nepal-campaign');
   assert.ok(elab);
   const elabItems = getProjectGalleryItems(elab);
-  assert.equal(elabItems.length, 5);
+  assert.equal(elabItems.length, 6);
   assert.deepEqual(
     elabItems.map((item) => item.src),
     [
@@ -80,14 +82,57 @@ test('getProjectGalleryItems exposes all 5 eLab Nepal designs and falls back cle
       '/assets/aistudio/e-lb_c0197248.png',
       '/assets/aistudio/care_7af41d08.jpg',
       '/assets/aistudio/Ready_wherever_17fa5dbb.png',
+      '/assets/aistudio/elab_Bhaitika_9701ce54.png',
+    ]
+  );
+
+  const elabPrint = PORTFOLIO_PROJECTS.find((p) => p.id === 'elab-print-diagnostic-suite');
+  assert.ok(elabPrint);
+  const elabPrintItems = getProjectGalleryItems(elabPrint);
+  assert.equal(elabPrintItems.length, 6);
+  assert.deepEqual(
+    elabPrintItems.map((item) => item.src),
+    [
+      '/assets/aistudio/brochure_94dba48a.png',
+      '/assets/aistudio/1new_elab_newspaper_9e9047c1.png',
+      '/assets/aistudio/elab_poster_9e655c99.png',
+      '/assets/aistudio/whole_body_206ea819.png',
+      '/assets/aistudio/whole_body2_1e983596.png',
+      '/assets/aistudio/PCOS_78398f7e.png',
+    ]
+  );
+
+  const kesun = PORTFOLIO_PROJECTS.find((p) => p.id === 'kesun-language-campaigns');
+  assert.ok(kesun);
+  const kesunItems = getProjectGalleryItems(kesun);
+  assert.equal(kesunItems.length, 3);
+  assert.deepEqual(
+    kesunItems.map((item) => item.src),
+    [
+      '/assets/aistudio/Kesun3_d8add5a1.png',
+      '/assets/aistudio/Kesun4_8e9cbff3.png',
+      '/assets/aistudio/Kesun5_3279ff32.png',
     ]
   );
 
   const syneo = PORTFOLIO_PROJECTS.find((p) => p.id === 'syneo-labs-campaign');
   assert.ok(syneo);
   const syneoItems = getProjectGalleryItems(syneo);
-  assert.equal(syneoItems.length, 1);
-  assert.equal(syneoItems[0].src, syneo.image);
+  assert.equal(syneoItems.length, 3);
+  assert.deepEqual(
+    syneoItems.map((item) => item.src),
+    [
+      '/assets/aistudio/every_syneo_48d331e7.png',
+      '/assets/aistudio/syneo7_8a189253.png',
+      '/assets/aistudio/_____________syneo_f4fe7069.png',
+    ]
+  );
+
+  const bioPoster = PORTFOLIO_PROJECTS.find((p) => p.id === 'biodiagnostics-print-campaign');
+  assert.ok(bioPoster);
+  const bioPosterItems = getProjectGalleryItems(bioPoster);
+  assert.equal(bioPosterItems.length, 1);
+  assert.equal(bioPosterItems[0].src, '/assets/aistudio/PCOD_a639f545.png');
 });
 
 test('getNextSlideIndex wraps forward, backward, and guards empty carousels', () => {
@@ -105,10 +150,10 @@ test('getAdjacentProjectId cycles forward and backward cleanly', () => {
   );
   assert.equal(
     getAdjacentProjectId(PORTFOLIO_PROJECTS, 'biodiagnostics-path-labs', 'prev'),
-    'resonance-vinyl-print'
+    'ascent-wealth-app'
   );
   assert.equal(
-    getAdjacentProjectId(PORTFOLIO_PROJECTS, 'resonance-vinyl-print', 'next'),
+    getAdjacentProjectId(PORTFOLIO_PROJECTS, 'ascent-wealth-app', 'next'),
     'biodiagnostics-path-labs'
   );
   assert.equal(getAdjacentProjectId([], 'any', 'next'), null);
@@ -134,7 +179,7 @@ test('validateInquiryForm rejects missing or malformed fields and normalizes val
     name: 'A',
     email: 'invalid-email',
     scope: 'Web Development',
-    budget: '$10k – $25k',
+    budget: '10K – 50K NPR',
     message: 'Too short',
   });
   assert.equal(invalid.valid, false);
@@ -146,16 +191,27 @@ test('validateInquiryForm rejects missing or malformed fields and normalizes val
     name: '  Jordan Taylor  ',
     email: ' jordan@company.io ',
     scope: 'Graphic Design',
-    budget: '$25k – $50k',
+    budget: '50K – 500K NPR',
     message: '  We need a new brand identity and React marketing site this quarter.  ',
   });
   assert.equal(valid.valid, true);
   assert.equal(valid.normalized?.name, 'Jordan Taylor');
   assert.equal(valid.normalized?.email, 'jordan@company.io');
+  assert.equal(valid.normalized?.budget, '50K – 500K NPR');
   assert.equal(
     valid.normalized?.message,
     'We need a new brand identity and React marketing site this quarter.'
   );
+
+  const defaultBudget = validateInquiryForm({
+    name: 'Aarav',
+    email: 'aarav@example.com',
+    scope: 'Web Development',
+    budget: '   ',
+    message: 'Need a clean responsive website for our clinic.',
+  });
+  assert.equal(defaultBudget.valid, true);
+  assert.equal(defaultBudget.normalized?.budget, '10K – 50K NPR');
 });
 
 test('validateContactMessageForm enforces name, email, subject, and message fields', () => {

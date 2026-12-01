@@ -244,16 +244,68 @@ export function GraphicsDesignShowcaseSection({
                               >
                                 {activeArtwork.label}
                               </span>
-                              <span className="shrink-0 font-serif italic text-[#737373] tabular-nums">
-                                {String(activeGalleryIdx + 1).padStart(2, '0')} /{' '}
-                                {String(galleryItems.length).padStart(2, '0')} designs
-                              </span>
+                              <div className="flex shrink-0 items-center gap-2">
+                                <span className="font-serif italic text-[#737373] tabular-nums">
+                                  {String(activeGalleryIdx + 1).padStart(2, '0')} /{' '}
+                                  {String(galleryItems.length).padStart(2, '0')} designs
+                                </span>
+                                <div className="inline-flex items-center gap-1">
+                                  <button
+                                    type="button"
+                                    aria-label={`Previous design in ${project.title}`}
+                                    onClick={() => {
+                                      if (!isCurrent) {
+                                        setSlideIndex(idx);
+                                      }
+                                      setActiveGalleryByProject((prev) => ({
+                                        ...prev,
+                                        [project.id]: getNextSlideIndex(
+                                          activeGalleryIdx,
+                                          galleryItems.length,
+                                          'prev'
+                                        ),
+                                      }));
+                                    }}
+                                    className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white cursor-pointer"
+                                  >
+                                    <ArrowLeft className="h-3 w-3" aria-hidden="true" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    aria-label={`Next design in ${project.title}`}
+                                    onClick={() => {
+                                      if (!isCurrent) {
+                                        setSlideIndex(idx);
+                                      }
+                                      setActiveGalleryByProject((prev) => ({
+                                        ...prev,
+                                        [project.id]: getNextSlideIndex(
+                                          activeGalleryIdx,
+                                          galleryItems.length,
+                                          'next'
+                                        ),
+                                      }));
+                                    }}
+                                    className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white cursor-pointer"
+                                  >
+                                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                                  </button>
+                                </div>
+                              </div>
                             </div>
 
                             <div
                               role="group"
                               aria-label={`${project.title} design gallery`}
-                              className="mt-2 grid grid-cols-5 gap-2"
+                              className={`mt-2 grid gap-2 ${
+                                galleryItems.length <= 3
+                                  ? 'grid-cols-3'
+                                  : galleryItems.length === 4
+                                    ? 'grid-cols-4'
+                                    : galleryItems.length === 5
+                                      ? 'grid-cols-5'
+                                      : 'grid-cols-3 sm:grid-cols-6'
+                              }`}
                             >
                               {galleryItems.map((item, gIdx) => {
                                 const isSelected = gIdx === activeGalleryIdx;
