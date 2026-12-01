@@ -162,17 +162,20 @@ test('getAdjacentProjectId cycles forward and backward cleanly', () => {
 
 test('paginateTestimonials wraps page index and slices correctly', () => {
   const page0 = paginateTestimonials(TESTIMONIALS, 0, 2);
-  assert.equal(page0.totalPages, 2);
+  assert.equal(page0.totalPages, 3);
   assert.equal(page0.safePageIndex, 0);
   assert.equal(page0.items.length, 2);
-  assert.equal(page0.items[0].author, 'Daniel Reed');
+  assert.equal(page0.items[0].author, 'Bikash Adhikari');
+  assert.equal(page0.items[0].company, 'eLab Nepal Pvt. Ltd.');
 
   const page1 = paginateTestimonials(TESTIMONIALS, 1, 2);
   assert.equal(page1.safePageIndex, 1);
-  assert.equal(page1.items[0].author, 'Marcus Vance');
+  assert.equal(page1.items[0].author, 'Roshan Gurung');
+  assert.equal(page1.items[0].company, 'Syneo Labs');
 
   const wrapped = paginateTestimonials(TESTIMONIALS, -1, 2);
-  assert.equal(wrapped.safePageIndex, 1);
+  assert.equal(wrapped.safePageIndex, 2);
+  assert.equal(wrapped.items[0].company, 'Rotaract Club of HWIC');
 });
 
 test('validateInquiryForm rejects missing or malformed fields and normalizes valid inputs', () => {

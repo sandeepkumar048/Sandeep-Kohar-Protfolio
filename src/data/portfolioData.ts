@@ -65,6 +65,9 @@ export interface TestimonialItem {
   author: string;
   role: string;
   company: string;
+  project: string;
+  location: string;
+  date: string;
   initials: string;
   avatarBg: string;
 }
@@ -731,44 +734,82 @@ export const PROCESS_STEPS: ProcessStep[] = [
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 'daniel-reed',
+    id: 'elab-nepal-endorsement',
     quote:
-      'Working with Sandeep was seamless from start to finish. He redesigned our entire brand identity and engineered our React storefront with a 99 Lighthouse score — rare to find both craft and code at this level.',
-    author: 'Daniel Reed',
-    role: 'Founder',
-    company: 'Studio Aeterna',
-    initials: 'DR',
-    avatarBg: '#FDE68A',
+      'Sandeep has a strong eye for clean, trustworthy healthcare visuals. From our bilingual Nepali-English home collection campaigns to the 40-parameter brochure and newspaper ad, he delivers every creative on time and ready for both print and social media.',
+    author: 'Bikash Adhikari',
+    role: 'Marketing Coordinator',
+    company: 'eLab Nepal Pvt. Ltd.',
+    project: 'Healthcare Campaigns & Print Suite',
+    location: 'Kathmandu',
+    date: 'Apr 2026',
+    initials: 'BA',
+    avatarBg: '#E6F0FA',
   },
   {
-    id: 'sarah-nguyen',
+    id: 'biodiagnostics-endorsement',
     quote:
-      'Sandeep transformed Studio Brew from a sketch into a shelf-ready specialty coffee brand. From custom packaging dielines to our launch website, every graphic detail felt intentional and bold.',
-    author: 'Sarah Nguyen',
-    role: 'Creative Director',
-    company: 'Studio Brew Roasters',
-    initials: 'SN',
-    avatarBg: '#D9F99D',
+      'Our Sukedhara and Gwarko patients needed a fast, clear website to book tests and view reports online. Sandeep built a responsive interface that fits our ISO 15189 clinical standards and paired it with clear PCOD/S awareness posters.',
+    author: 'Dr. Pratiksha Shrestha',
+    role: 'Operations Lead',
+    company: 'Biodiagnostics Path Labs',
+    project: 'Lab Website & Clinical Posters',
+    location: 'Kathmandu & Lalitpur',
+    date: 'Mar 2026',
+    initials: 'PS',
+    avatarBg: '#E5F5EC',
   },
   {
-    id: 'marcus-vance',
+    id: 'syneo-labs-endorsement',
     quote:
-      'Our engineering team loved collaborating with Sandeep on DevFlow. His TypeScript codebase was clean, modular, and fast, and the graphic language he built elevated our entire developer brand.',
-    author: 'Marcus Vance',
-    role: 'CTO',
-    company: 'DevFlow Technologies',
-    initials: 'MV',
-    avatarBg: '#E0E7FF',
+      'Whether it is our tech service banners, 3D website upgrade creatives, or festive Laxmi Puja greetings, Sandeep keeps our visual identity sharp and consistent. Understanding both web development and graphic design makes working with him effortless.',
+    author: 'Roshan Gurung',
+    role: 'Co-Founder',
+    company: 'Syneo Labs',
+    project: 'Brand & Social Media Campaigns',
+    location: 'Kathmandu',
+    date: 'Oct 2026',
+    initials: 'RG',
+    avatarBg: '#EDE9FE',
   },
   {
-    id: 'elena-kovacs',
+    id: 'kesun-language-endorsement',
     quote:
-      'The Kultur Berlin poster series and 160-page monograph sold out our first print run. Sandeep pairs fearless Swiss typography with real production discipline across both print and web.',
-    author: 'Elena Kovacs',
-    role: 'Lead Curator',
-    company: 'Kultur Berlin',
-    initials: 'EK',
+      'Our Chinese language course campaigns immediately stood out across Facebook and Instagram. Sandeep turned course highlights, native-speaker benefits, and our Thamel branch details into crisp, easy-to-read ads that brought steady student inquiries.',
+    author: 'Suman Tamang',
+    role: 'Program Manager',
+    company: 'KESUN International Language Center',
+    project: 'Course Enrollment Creatives',
+    location: 'Jyatha, Thamel',
+    date: 'Feb 2026',
+    initials: 'ST',
+    avatarBg: '#FEF3C7',
+  },
+  {
+    id: 'rotaract-hwic-endorsement',
+    quote:
+      'As our IT Head and Graphic Designer, Sandeep brings real dependability to every club initiative. From quick technical troubleshooting to cohesive event posters and digital outreach, he consistently raises the standard for our campus team.',
+    author: 'Aayusha Karki',
+    role: 'Club President',
+    company: 'Rotaract Club of HWIC',
+    project: 'IT Leadership & Event Graphics',
+    location: 'Putalisadak, Kathmandu',
+    date: 'Jan 2026',
+    initials: 'AK',
     avatarBg: '#FCE7F3',
+  },
+  {
+    id: 'hult-prize-hwic-endorsement',
+    quote:
+      'Sandeep helped unify our entire campus pitch season across social platforms. His promotional visuals were energetic, well-structured, and always delivered ahead of tight student-event deadlines.',
+    author: 'Nischal Basnet',
+    role: 'Campus Director',
+    company: 'Hult Prize at HWIC',
+    project: 'Campus Event Branding',
+    location: 'Kathmandu',
+    date: 'Feb 2026',
+    initials: 'NB',
+    avatarBg: '#E0F2FE',
   },
 ];
 

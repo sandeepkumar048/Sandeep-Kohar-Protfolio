@@ -145,15 +145,12 @@ function LinkedInPostCard({
 export function LinkedInPostsSection() {
   const [feed, setFeed] = useState<LinkedInFeedResponse | null>(null);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [disconnecting, setDisconnecting] = useState(false);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
 
   const loadFeed = useCallback(async (forceRefresh = false) => {
-    if (forceRefresh) {
-      setRefreshing(true);
-    } else {
+    if (!forceRefresh) {
       setLoading(true);
     }
     setActionNotice(null);
@@ -181,7 +178,6 @@ export function LinkedInPostsSection() {
     ) {
       setFeed(buildStaticFallback());
       setLoading(false);
-      setRefreshing(false);
       return;
     }
 
@@ -224,7 +220,6 @@ export function LinkedInPostsSection() {
       });
     } finally {
       setLoading(false);
-      setRefreshing(false);
     }
   }, []);
 
@@ -358,19 +353,6 @@ export function LinkedInPostsSection() {
               <span>{connecting ? 'Waiting for LinkedIn…' : 'Connect LinkedIn'}</span>
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={() => void loadFeed(true)}
-            disabled={loading || refreshing}
-            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-[13.5px] font-medium text-[#111111] whitespace-nowrap shrink-0 transition-colors hover:border-[#111111] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] cursor-pointer"
-          >
-            <RefreshCw
-              className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`}
-              aria-hidden="true"
-            />
-            <span>{refreshing ? 'Refreshing…' : 'Refresh Feed'}</span>
-          </button>
 
           {feed?.connected && feed.source === 'oauth' && (
             <button
